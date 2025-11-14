@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply text-gray-900 dark:text-white transition-colors duration-500;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* 🌤 Light Mode: parchment background */
+  body.light {
+    background: url("/src/assets/parchment-bg.png") no-repeat center center fixed;
+    background-size: cover;
+    background-attachment: fixed;
+    color: #3b2f2f;
+  }
+
+  /* 🌘 Dark Mode: dark parchment background */
+  body.dark {
+    background: url("/src/assets/darkParchment-bg.png") no-repeat center center fixed;
+    background-size: cover;
+    background-attachment: fixed;
+    color: #f5e3c3;
+  }
+
+  /* ✅ Main content area — no blur, no semi-transparent overlay */
+  main {
+    min-height: calc(100vh - 4rem); /* subtract navbar height */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding-top: 2rem;
+    background: transparent; /* remove blur & overlay */
+    backdrop-filter: none;
+    border-radius: 0;
+    box-shadow: none;
+    transition: none;
+  }
+
+  /* Remove dark-mode overlay too */
+  body.dark main {
+    background: transparent;
+  }
+
+  /* Optional: remove light mode texture overlay */
+  body.light::before {
+    content: none;
+  }
+  /* 🟥 Maroon input text for both light & dark modes */
+input, textarea {
+  color: #6b2d16 !important; /* rich maroon tone */
+}
+
+/* optional: make placeholders slightly faded maroon */
+input::placeholder,
+textarea::placeholder {
+  color: rgba(107, 45, 22, 0.6);
+}
+
+}
